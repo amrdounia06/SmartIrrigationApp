@@ -1,11 +1,13 @@
+
 const express = require('express');
+const irrigationRoutes = require('./routes/irrigation');
+const sensorRoutes = require('./routes/sensor');
+
 const app = express();
+app.use(express.json());
 
-const irrigationRoute = require('./routes/irrigation');
-const sensorRoute = require('./routes/sensor');
-
-app.use('/irrigation', irrigationRoute);
-app.use('/sensor', sensorRoute);
+app.use('/irrigation', irrigationRoutes);
+app.use('/sensors', sensorRoutes);
 
 app.listen(3000, () => {
     console.log("Server running on port 3000");
